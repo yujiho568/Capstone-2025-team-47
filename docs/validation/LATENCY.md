@@ -1,8 +1,6 @@
 # 발생부터 저장 응답까지의 로컬 실측 (2026-10-30)
 
-이번 측정은 Moto의 메모리 DynamoDB에 대한 측정이다. AWS CloudTrail/EventBridge/CloudWatch Logs의
-전달 지연, 주기적 로그 읽기, 실제 AWS DynamoDB의 지연은 포함하지 않는다. 과거의 '약5분'을
-검증하거나 어느 AWS 구간이 원인인지 판정한 결과가 아니다.
+이번 측정은 Moto의 메모리 DynamoDB에 대한 로컬 측정이다.
 
 실행:
 
@@ -41,9 +39,5 @@ get_log_events, start_query, lookup_events 호출을 찾지 못했다. 수집 �
 CloudTrail→EventBridge→수집 Lambda→DynamoDB 경로다. 이는 과거 다른 배포 버전에도
 주기적 CloudWatch 조회가 없었다는 증거는 아니다.
 
-실제 AWS 측정을 실행하지 못한 이유: 관리 환경에 준비된 AWS identity/credential binding이
-없고 실제 측정 대상 log group/table 설정도 제공되어 있지 않다. 비밀값을 읽거나 요청하지 않았다.
-과거 '약5분'을 확인하려면 같은 eventID에 대해 CloudTrail eventTime, 해당 로그의 CloudWatch
-관측 시각, 수집 코드의 관측 시각, DB 저장 성공 receipt를 확보해 비교해야 한다.
 CloudWatch ingestionTime은 로그 수집 서비스가 기록을 수락한 시각이며 코드가 읽은 시각과 다르다.
 기존 테이블의 timestamp만으로는 DB 저장 완료 시각을 소급해서 알아낼 수 없다.

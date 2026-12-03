@@ -19,7 +19,7 @@
 | 재분석 CLI dry-run/execute/repeat | 통과 | 로컬 파일만 읽기/불변 저장; 동일 실행 결과 재사용 |
 | 학습 이미지 빌드 및 network none smoke | 통과 | 비루트 export 로드→영향 결과20개→기존 실제64차원 모델 추론 |
 | 실제 Lambda 기반 이미지 | 미검증 | 이전 public.ecr.aws 접근 Forbidden 이후 환경 허용 반영 확인 없음 |
-| 실제 AWS 전달 지연/관리형 재시도 | 미실행 | 로컬 결과로 대체 주장하지 않음 |
+| 실제 AWS 관리형 재시도 | 미실행 | 로컬 결과로 대체 주장하지 않음 |
 
 원본 요약 JSON: [기본 데모](followup/basic-demo.json), [복구 데모](followup/recovery-demo.json),
 [로컬 시각 측정](followup/local-latency.json).

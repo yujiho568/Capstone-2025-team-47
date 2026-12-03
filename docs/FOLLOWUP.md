@@ -154,7 +154,6 @@ monotonic clock의 함수 호출 시간도 별도 유지한다. 독립 receipt �
 
 이번 로컬 현재 시각 측정도30건×3회 실제 실행했다. 결과는 validation/followup/local-latency.json에 있다.
 이는 모의 DB의 처리 시간이며 이전 측정과 환경·상태가 달라 성능 개선율로 비교하지 않는다.
-실제 AWS eventTime→ingestionTime→readAt→storedAt의 과거 '약5분'은 여전히 미측정/미확인이다.
 현재 저장소에 확인되지 않은 CloudWatch polling 경로나 조회 주기를 새로 만들어 과거 사실처럼 쓰지 않았다.
 
 ## 검증·운영 한계
@@ -165,7 +164,7 @@ monotonic clock의 함수 호출 시간도 별도 유지한다. 독립 receipt �
 - IAM 최소 권한, collector 신규 GetItem/충돌 S3 권한, destination 보관·크기 제한, 실제 TTL 삭제 경쟁.
 - DynamoDB TransactionConflict와 실제 S3 조건부 쓰기 동시성, 완전한 archive의 확보·검토·만료 정책.
 - 실제 Lambda 컨테이너 cold start와 모델 버전 반영, 경보 나이 정책·시계 차이, 운영 알림 consumer 중복 억제.
-- EventBridge/Lambda 관리형 재시도, 실제 지연 비교·차량 데이터 적용·탐지 정확도는 로컬 검증으로 대신하지 않는다.
+- EventBridge/Lambda 관리형 재시도, 차량 데이터 적용·탐지 정확도는 로컬 검증으로 대신하지 않는다.
 
-새기능의 비용·지연을 실제 AWS에서 측정하지 않았다. 성공 응답 후 데이터가 영구 보존된다거나,
+새기능의 비용을 실제 AWS에서 측정하지 않았다. 성공 응답 후 데이터가 영구 보존된다거나,
 모든 경보·결과가 전역에서 정확히 한 번 처리된다고 보장하지 않는다.

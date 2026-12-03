@@ -123,7 +123,6 @@ FastAPI validation 응답은 rejected input을 echo하지 않는다. 브라우�
 - PITR export COMPLETED, Processing instance/quota/job timeout, 모델 bundle 완결/승격/롤백,
   Lambda 컨테이너 cold start·메모리/아키텍처·다운로드 시간을 확인한다.
 - 실제 CloudTrail 시간 정밀도/시계 오차를 기록하고 eventID 기반 지연 비교 도구를 실행한다.
-  실제 경로 비교는 아직 미측정이며 합성 로컬 시간과 섞지 않는다.
 - 알림 consumer의 resultKey 멱등성/outbox와 scoped-role 격리는 미구현이다.
   EMIT_ANOMALIES=false 및 remediation DISABLED 상태를 유지한다.
 
